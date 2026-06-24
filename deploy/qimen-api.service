@@ -1,0 +1,16 @@
+[Unit]
+Description=Qimen Reading API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/qimen
+EnvironmentFile=/var/www/qimen/.env
+ExecStart=/usr/bin/node /var/www/qimen/apps/api/dist/server.js
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

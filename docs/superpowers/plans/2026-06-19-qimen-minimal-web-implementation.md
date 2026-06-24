@@ -333,7 +333,7 @@ it('moves from question to casting and then result', async () => {
 </Routes>
 ```
 
-首页提交时调用 `beginReading` 并导航到 `/casting`。起局页显示五步文字，最短 2400ms 后进入 `/result`。结果页在缺少会话时导航回首页并显示重新起局提示。
+首页提交时调用 `beginReading` 并导航到 `/casting`。起局页显示五个必须由用户点击完成的步骤；每步执行“放大进入九宫 → 短交互 → 缩回墨阵 → 完成标记”，第五步完成后进入 `/result`。结果页在缺少会话时导航回首页并显示重新起局提示。
 
 - [ ] **Step 6: 运行流程测试**
 
@@ -404,13 +404,13 @@ Expected: FAIL，提示组件不存在。
 
 - [ ] **Step 6: 实现起局动画**
 
-用 Framer Motion 驱动外环缓慢旋转、九宫逐层显现和五步状态推进。使用：
+用 Framer Motion 驱动首页墨色进入、问笺展开、玉印按下、悬浮墨阵透视、五步镜头缩放、篆文归宫、九宫墨迹显现和朱印落定。使用：
 
 ```ts
 const reduceMotion = useReducedMotion()
 ```
 
-减少动态效果时取消旋转和位移动画，只保留 150ms 淡入与状态文字。
+减少动态效果时取消镜头缩放、轨迹位移和透视旋转，只保留 150ms 淡入、状态文字与即时完成反馈。
 
 - [ ] **Step 7: 实现结果页双栏和移动端重排**
 
@@ -595,7 +595,7 @@ export async function requestDeepReading(input: ReadingRequest): Promise<string>
 
 - [ ] **Step 4: 实现 `DeepReading` 状态**
 
-按钮状态为 idle、loading、success、error。加载期间按钮禁用但盘面保持可操作；成功内容在当前阅读流下方展开；失败显示友好提示与“重新尝试”；成功后提供“重新生成”。
+按钮状态为 idle、loading、success、error。加载期间玉印禁用但盘面保持可操作，并显示篆字落纸状态；成功后朱印裂开墨线，以“启封墨卷”形式在当前阅读流下方展开“局势、关键、应对、提醒”四段内容和玉色旁批；失败显示友好提示与“重新尝试”；成功后提供“重新生成”。
 
 - [ ] **Step 5: 运行前端测试和构建**
 
@@ -735,4 +735,3 @@ git commit -m "fix: complete end-to-end verification"
 ```
 
 若没有产生修复，不创建空提交。
-

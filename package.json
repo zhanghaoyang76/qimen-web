@@ -1,0 +1,19 @@
+{
+  "name": "qimen-web",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @qimen/web",
+    "dev:api": "npm run dev -w @qimen/api",
+    "build": "npm run build -w @qimen/core && npm run build -w @qimen/web && npm run build -w @qimen/api",
+    "test": "npm run test -ws --if-present",
+    "typecheck": "npm run typecheck -ws --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
